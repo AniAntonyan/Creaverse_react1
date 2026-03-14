@@ -1,66 +1,79 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import ContactForm from "./ContactForm";
 import Image from "next/image";
-import styles from "./page.module.css";
 
 export default function Home() {
+  const [count, setCount] = useState(0);
+  const [dark, setDark] = useState(false);
+   
+///////////////////
+  // Եթե dark === true
+//  body-ին տալիս ենք "dark" class
+
+// Եթե false
+// class-ը ջնջվում է
+
+//  [dark] նշանակում է՝ effect-ը աշխատում է dark փոխվելու ժամանակ
+
+/////////////////////////
+  useEffect(() => {
+    document.body.className = dark ? "dark" : "";
+  }, [dark]);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <main>
+      {/* HERO */}
+      <section id="home" className="hero">
+        <Image 
+        className="img"  src="/a.jpg" alt="image" width={1200} height={500}/>
+        <div>
+        <h1>Hello, I'm Developer </h1>
+        <p>I build websites using Next 15 + React 19</p>
+
+        <button onClick={() => setCount(count + 1)}>
+          Likes  {count}
+        </button> 
+
+        <button onClick={() => setDark(!dark)} className="darkBtn">
+          Toggle Dark Mode
+        </button> 
+        {/* Եթե dark = false → կդառնա true
+Եթե true → false */}
+</div>
+      </section>
+
+      {/* ABOUT */}
+      <section id="about" className="section">
+        <h2>About Me</h2>
+        <p>I am learning modern web development.</p>
+      </section>
+
+      {/* PROJECTS */}
+      <section id="projects" className="section">
+        <h2>My Projects</h2>
+        <div className="projects">
+
+          <div className="card">
+            <Image 
+            src='/b.jpg'
+            alt="imagesb"
+            width={200}
+            height={150}
             />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+          <div className="card">Project 2</div>
+          <div className="card">Project 3</div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="section">
+        <h2>Contact Me</h2>
+        <ContactForm />
+      </section>
+    </main>
   );
 }
+

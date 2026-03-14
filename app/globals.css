@@ -1,42 +1,100 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  font-family: Arial, sans-serif;
+  transition: 0.3s;
 }
 
-a {
-  color: inherit;
+.header {
+  background: #111;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.header nav a {
+  margin-left: 15px;
+  color: #61dafb;
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: #f4f4f4;
+}
+
+.section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.hero .img{
+  position: relative;
+}
+
+.hero div{
+  position: absolute;
+  bottom: 200px;
+  left: 200px;
+}
+.projects {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 200px;
+  height: 150px;
+  background: lightgray;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+button {
+  padding: 10px 15px;
+  margin: 10px;
+  border: none;
+  cursor: pointer;
+  background: #61dafb;
+  border-radius: 5px;
+}
+
+.darkBtn {
+  background: #333;
+  color: white;
+}
+
+.footer {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* DARK MODE */
+.dark {
+  background: #111;
+  color: white;
+}
+
+.dark .hero {
+  background: #222;
+}
+
+.dark .card {
+  background: #333;
+  color: white;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .projects {
+    flex-direction: column;
+    align-items: center;
   }
 }
